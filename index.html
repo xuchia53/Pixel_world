@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10152d">
+  <meta name="description" content="PixelWorld — discover, play and share mini-games.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <title>PixelWorld — Play beyond limits</title>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" data-page="home"><span class="brand-mark">P</span><span>Pixel<span>World</span></span></a>
+      <div class="side-label">MENU</div>
+      <nav class="nav-list">
+        <button class="nav-link active" data-page="home"><span>⌂</span> Home</button>
+        <button class="nav-link" data-page="discover"><span>⌕</span> Discover</button>
+        <button class="nav-link" data-page="library"><span>▣</span> My library</button>
+        <button class="nav-link" data-page="community"><span>◎</span> Community</button>
+        <button class="nav-link" data-page="create"><span>＋</span> Upload a game</button>
+      </nav>
+      <div class="side-label side-bottom-label">YOUR SPACE</div>
+      <nav class="nav-list">
+        <button class="nav-link" data-page="profile"><span>◉</span> Profile & rewards</button>
+        <button class="nav-link" data-page="settings"><span>⚙</span> Settings</button>
+      </nav>
+      <div class="sidebar-card">
+        <div class="tiny-orb">✦</div>
+        <strong>Make something fun.</strong>
+        <p>Share your next game with the PixelWorld community.</p>
+        <button class="mini-button" data-page="create">Start creating</button>
+      </div>
+      <div class="side-footer"><span class="status-dot"></span> PixelWorld demo</div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu icon-button" id="menuBtn" aria-label="Open menu">☰</button>
+        <div class="crumb"><span>PixelWorld</span><b>/</b><strong id="pageName">Home</strong></div>
+        <label class="top-search"><span>⌕</span><input id="globalSearch" placeholder="Search games, creators..." aria-label="Search"></label>
+        <button class="icon-button notification-button" id="notificationBtn" aria-label="Notifications">♧<i></i></button>
+        <button class="user-chip" data-page="profile"><span class="avatar">PW</span><span class="user-chip-text"><b>Player One</b><small>Level 12</small></span><span>⌄</span></button>
+      </header>
+
+      <section class="page active" id="page-home">
+        <div class="hero">
+          <div class="hero-copy">
+            <div class="eyebrow"><span class="pulse"></span> YOUR NEXT ADVENTURE STARTS HERE</div>
+            <h1>Play beyond<br><em>limits.</em></h1>
+            <p>Discover new worlds, meet creators and find your next favourite game.</p>
+            <div class="hero-actions"><button class="primary-button" data-page="discover">Explore games <span>↗</span></button><button class="ghost-button" data-page="create">Upload your game</button></div>
+            <div class="hero-stats"><div><b>120+</b><small>Worlds to explore</small></div><div><b>8.4K</b><small>Players online</small></div><div><b>2.1K</b><small>Creators</small></div></div>
+          </div>
+          <div class="hero-art" aria-label="Abstract neon game world artwork">
+            <div class="planet planet-one"></div><div class="planet planet-two"></div>
+            <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+            <div class="hero-cube">P<span>W</span></div><div class="spark spark-a">✦</div><div class="spark spark-b">✧</div>
+            <div class="art-caption"><span class="live-dot"></span> THE WORLD IS YOURS <b>↗</b></div>
+          </div>
+        </div>
+        <div class="section-heading"><div><div class="eyebrow">HANDPICKED FOR YOU</div><h2>Featured worlds</h2></div><button class="text-button" data-page="discover">View all <span>→</span></button></div>
+        <div class="game-grid" id="featuredGames"></div>
+        <div class="section-heading compact-heading"><div><div class="eyebrow">FIND YOUR NEXT OBSESSION</div><h2>Explore by mood</h2></div></div>
+        <div class="mood-grid">
+          <button class="mood-card mood-purple" data-filter="Adventure"><span>✦</span><b>Adventure</b><small>Explore the unknown</small></button>
+          <button class="mood-card mood-blue" data-filter="Puzzle"><span>▦</span><b>Puzzle</b><small>Think it through</small></button>
+          <button class="mood-card mood-pink" data-filter="Arcade"><span>◈</span><b>Arcade</b><small>One more round</small></button>
+          <button class="mood-card mood-green" data-filter="Casual"><span>☁</span><b>Casual</b><small>Take it easy</small></button>
+        </div>
+      </section>
+
+      <section class="page" id="page-discover">
+        <div class="page-intro"><div class="eyebrow">THE PLAYGROUND IS OPEN</div><h1>Discover <em>games.</em></h1><p>Find something new, from quick challenges to huge adventures.</p></div>
+        <div class="filter-row"><div class="filter-pills" id="filterPills"><button class="filter-pill active" data-filter="All">All games</button><button class="filter-pill" data-filter="Trending">Trending</button><button class="filter-pill" data-filter="Adventure">Adventure</button><button class="filter-pill" data-filter="Puzzle">Puzzle</button><button class="filter-pill" data-filter="Arcade">Arcade</button><button class="filter-pill" data-filter="Casual">Casual</button></div><select id="sortGames" aria-label="Sort games"><option value="popular">Most popular</option><option value="new">Recently added</option><option value="rating">Top rated</option></select></div>
+        <div class="game-grid" id="allGames"></div>
+      </section>
+
+      <section class="page" id="page-library">
+        <div class="page-intro"><div class="eyebrow">YOUR COLLECTION</div><h1>My <em>library.</em></h1><p>Games you have saved for later will appear here.</p></div>
+        <div class="game-grid" id="savedGames"></div>
+      </section>
+
+      <section class="page" id="page-community">
+        <div class="page-intro"><div class="eyebrow">MEET THE PEOPLE BEHIND THE PIXELS</div><h1>Community <em>hub.</em></h1><p>Share ideas, swap tips and celebrate what creators are building.</p></div>
+        <div class="community-layout"><div class="feed-column"><div class="post-composer"><div class="avatar">PW</div><input id="postInput" placeholder="Share something with the community..."><button class="primary-button small" id="postBtn">Post</button></div><div id="communityFeed"></div></div><aside class="community-side"><div class="panel"><div class="eyebrow">COMMUNITY PULSE</div><h3>What's happening</h3><div class="pulse-row"><b>2,184</b><span>creators sharing</span></div><div class="pulse-row"><b>8,402</b><span>players online</span></div><div class="pulse-row"><b>326</b><span>new games this week</span></div></div><div class="panel"><div class="eyebrow">CREATOR SPOTLIGHT</div><div class="creator-line"><div class="avatar violet">NX</div><div><b>NeonNexus</b><small>World builder · Level 38</small></div></div><p class="muted">Building strange places for curious players.</p></div></aside></div>
+      </section>
+
+      <section class="page" id="page-create">
+        <div class="page-intro"><div class="eyebrow">BRING YOUR WORLD TO LIFE</div><h1>Share your <em>creation.</em></h1><p>Upload a finished HTML game or a ZIP package. This demo stores a local submission record only.</p></div>
+        <div class="upload-layout"><div class="upload-card"><div class="upload-icon">⇧</div><h2>Upload your game</h2><p>Choose an HTML file or a ZIP package containing your game.</p><label class="drop-zone" id="dropZone"><input type="file" id="gameFile" accept=".html,.htm,.zip" hidden><span class="upload-cloud">☁</span><b>Drop your game here</b><small>or <u>browse files</u> · HTML / ZIP</small><span class="file-name" id="fileName">No file selected</span></label><label class="field-label">Game title<input id="gameTitle" placeholder="Give your game a name"></label><label class="field-label">Short description<textarea id="gameDescription" rows="3" placeholder="What makes your game fun?"></textarea></label><label class="field-label">Category<select id="gameCategory"><option>Adventure</option><option>Puzzle</option><option>Arcade</option><option>Casual</option></select></label><button class="primary-button full" id="submitGame">Submit for review <span>↗</span></button><p class="fine-print">Uploads are not executed or published by this front-end demo. A secure server-side review and hosting system is required before launch.</p></div><div class="upload-info"><div class="eyebrow">CREATOR CHECKLIST</div><h2>Make it a world<br>worth exploring.</h2><ul><li><span>01</span> Make sure your game works on mobile and desktop.</li><li><span>02</span> Only upload files you own or have permission to use.</li><li><span>03</span> Keep player data and external links safe.</li><li><span>04</span> Your submission will need moderation before publishing.</li></ul><div class="tip-box">✦ <span><b>Creator tip</b><br>A clear title and description help players understand your game.</span></div></div></div>
+      </section>
+
+      <section class="page" id="page-profile">
+        <div class="page-intro"><div class="eyebrow">YOUR PIXELWORLD ID</div><h1>Player <em>profile.</em></h1><p>Your progress, rewards and favourite worlds in one place.</p></div>
+        <div class="profile-banner"><div class="profile-avatar">PW</div><div class="profile-main"><h2>Player One <span class="verified">✦</span></h2><p>@playerone · Member since today</p><div class="level-track"><span>LEVEL 12</span><div><i style="width:64%"></i></div><b>640 / 1000 XP</b></div></div><button class="ghost-button" id="editProfile">Edit profile</button></div>
+        <div class="profile-stats"><div class="stat-card"><span>🪙</span><b id="coinCount">1,250</b><small>Pixel coins</small></div><div class="stat-card"><span>🔥</span><b id="streakCount">3 days</b><small>Login streak</small></div><div class="stat-card"><span>🏆</span><b>12</b><small>Achievements</small></div><div class="stat-card"><span>🎮</span><b>28</b><small>Games played</small></div></div>
+        <div class="section-heading"><div><div class="eyebrow">KEEP SHOWING UP</div><h2>Weekly login streak</h2></div><span class="streak-badge">🔥 3 DAY STREAK</span></div><div class="streak-grid" id="streakGrid"></div>
+        <div class="section-heading"><div><div class="eyebrow">THE MOMENTS THAT MATTER</div><h2>Achievement showcase</h2></div></div><div class="achievement-grid"><div class="achievement"><span>🌱</span><b>First steps</b><small>Play your first game</small></div><div class="achievement"><span>⭐</span><b>Rising star</b><small>Rate 5 games</small></div><div class="achievement"><span>🎨</span><b>Creator spirit</b><small>Share a creation</small></div><div class="achievement"><span>🔥</span><b>On a roll</b><small>Reach a 7-day streak</small></div></div>
+      </section>
+
+      <section class="page" id="page-settings">
+        <div class="page-intro"><div class="eyebrow">MAKE IT FEEL RIGHT</div><h1>Your <em>settings.</em></h1><p>Adjust the experience to suit the way you play.</p></div>
+        <div class="settings-card"><div class="setting-row"><div><b>Reduced motion</b><small>Limit animated movement and transitions.</small></div><label class="switch"><input type="checkbox" id="reducedMotion"><span></span></label></div><div class="setting-row"><div><b>High contrast</b><small>Increase contrast for easier reading.</small></div><label class="switch"><input type="checkbox" id="highContrast"><span></span></label></div><div class="setting-row"><div><b>Larger text</b><small>Increase the interface text size.</small></div><label class="switch"><input type="checkbox" id="largeText"><span></span></label></div><div class="setting-row"><div><b>Sound effects</b><small>Play small interface feedback sounds.</small></div><label class="switch"><input type="checkbox" id="soundToggle" checked><span></span></label></div></div>
+        <div class="settings-card"><h3>Account & privacy</h3><p class="muted">This prototype uses local demo data. Account sign-in, moderation, cloud saves and secure privacy controls must be connected before public release.</p><button class="ghost-button" id="clearDemo">Reset local demo data</button></div>
+      </section>
+
+      <footer class="footer"><span>© 2026 PixelWorld</span><span>Made for players & creators <b>✦</b></span><span>Community guidelines · Safety · Help</span></footer>
+    </main>
+  </div>
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+  <div class="modal-backdrop" id="gameModal"><div class="game-modal"><button class="modal-close" id="closeModal">×</button><div class="modal-art" id="modalArt"></div><div class="modal-content"><div class="eyebrow" id="modalCategory">ADVENTURE</div><h2 id="modalTitle">Game title</h2><p id="modalDescription"></p><div class="modal-meta" id="modalMeta"></div><div class="modal-actions"><button class="primary-button" id="playGame">Play game ↗</button><button class="ghost-button" id="saveGame">♡ Save</button></div><div class="review-area"><b>Rate this game</b><div class="stars" id="ratingStars"><button data-rating="1">★</button><button data-rating="2">★</button><button data-rating="3">★</button><button data-rating="4">★</button><button data-rating="5">★</button></div><small>Your rating is saved in this browser demo.</small></div></div></div></div>
+  <div class="notification-pop" id="notificationPop"><b>You're all caught up!</b><p>New game updates and friend activity will appear here.</p></div>
+  <script src="app.js"></script>
+</body>
+</html>
